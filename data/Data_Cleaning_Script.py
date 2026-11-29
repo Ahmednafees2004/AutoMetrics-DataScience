@@ -3,15 +3,13 @@ import pandas as pd
 
 # Find the data folder relative to this script, not the launch directory.
 data_folder = Path(__file__).resolve().parent
-print("SCRIPT DIRECTORY", data_folder)
 file_path = data_folder / 'raw' / 'cars_dataset.csv'
-print("FILE PATH", file_path)
 output_path = data_folder / 'processed' / 'cars_dataset_cleaned.csv'
-print("OUTPUT PATH", output_path)
 
 
-# Read the original workbook. It is never used as an output file.
-df = pd.read_csv(file_path)
+# Read the genuine UTF-8 CSV, preserving the existing cleaning policy.
+# The raw input and original Excel files are never used as outputs.
+df = pd.read_csv(file_path, encoding="utf-8")
 before = {
     'Rows': len(df),
     'Columns': len(df.columns),
@@ -46,9 +44,9 @@ for col in ['original_price', 'msrp']:
           f'{(df[col] == 0).sum()} zero, {(df[col] < 0).sum()} negative')
 print(f'Repeated vehicle IDs after cleaning: {df["vehicle_id"].duplicated().sum()}')
 
-# Save a separate cleaned workbook. Future runs replace only this output.
+# Save a separate cleaned CSV. Future runs replace only this CSV output.
 output_path.parent.mkdir(parents=True, exist_ok=True)
-df.to_csv(output_path, index=False)
+df.to_csv(output_path, index=False, encoding="utf-8")
 
 # Show what changed, including missing values in each column.
 after = {

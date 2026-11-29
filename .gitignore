@@ -59,3 +59,6 @@ data/raw/cars_dataset.csv
 notebooks/backups/
 review_validation/
 *_backup.ipynb
+
+# Temporary Microsoft Office owner/lock files
+~$*
